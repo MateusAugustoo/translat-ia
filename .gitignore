@@ -1,0 +1,72 @@
+# ============================================
+# SEGREDOS — nunca commitar
+# ============================================
+# Chaves de API dos provedores de I.A
+.env
+.env.*
+!.env.example
+secrets.json
+config.local.js
+*.key
+
+# Chave de assinatura da extensão (identidade na Chrome Web Store).
+# Vazou = terceiro publica update forjado no seu ID.
+*.pem
+key.pem
+
+# ============================================
+# BUILD / EMPACOTAMENTO
+# ============================================
+*.crx
+*.xpi
+*.zip
+dist/
+build/
+web-ext-artifacts/
+
+# ============================================
+# DEPENDÊNCIAS
+# ============================================
+node_modules/
+.pnpm-store/
+.npm/
+
+# ============================================
+# SISTEMA OPERACIONAL
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ============================================
+# EDITORES
+# ============================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================
+# FERRAMENTAS DE AGENTE
+# ============================================
+.claude/settings.local.json
+
+# ============================================
+# LOGS E TEMPORÁRIOS
+# ============================================
+*.log
+npm-debug.log*
+yarn-error.log*
+.cache/
+tmp/
+
+# Mockups e referencias de design (nao fazem parte do build)
+icons/modelagem_*
+*.jpeg
