@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,22 +8,41 @@
   <title>Translat.I.A</title>
 </head>
 <body>
-  <nav>
-    <div class="logo-container">
-      <div class="logo-mod">T</div>
-      <p>translat.I.A</p>
-    </div>
+  <div class="container-popup">
+    <nav>
+      <div class="logo-container">
+        <div class="logo-mod">T</div>
+        <p>translat.I.A</p>
+      </div>
+  
+      <div class="container-button-settings">
+        <button type="button" id="b-alt-theme">
+          <img src="./assets/sun-medium.svg" alt="icon alter theme" />
+        </button>
+  
+        <button type="button" id="b-open-settings">
+          <img src="./assets/sliders-vertical.svg" alt="icon open settings" />
+        </button>
+      </div>
+    </nav>
 
-    <div>
-      <button type="button" id="b-alt-theme">
-        <img src="./assets/moon.svg" alt="icon alter theme" />
-      </button>
+    <main>
+      <!--TODO: [Português] é por enquanto, aqui vai ser a linguage detectada-->
+      <p class="p-lang-detected">Página detectada em <span>Português</span></p>
 
-      <button type="button" id="b-open-settings">
-        <img src="./assets/settings.svg" alt="icon open settings" />
-      </button>
-    </div>
-  </nav>
+      <div class="container-options-lang">
+        <button type="button" class="b-option-lang">Original</button>
+        <button type="button" class="b-option-lang">Inglês</button>
+      </div>
+
+      <!--TODO: Lembra de trocar tanto o [Tom] e [API] para a forma dinanica-->
+      <div class="container-tom-api">
+        <p>Tom: Neutro</p>
+        <div class="point"></div>
+        <p>OpenAI</p>
+      </div>
+    </main>
+  </div>
 </body>
 
 <script type="module" src="./script.js" />
