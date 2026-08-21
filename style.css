@@ -1,3 +1,43 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg-nav: oklch(1 0 0);
   --color-bg-body: oklch(0.975 0.002 90);
@@ -12,7 +52,7 @@
   --border-color: oklch(0.68 0.01 260 / 30%);
 
   font-size: 62.5%;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -43,8 +83,17 @@ body {
   background-color: #c3c3c3;
 }
 
-button {
+.container-translate {
+  display: none;
+}
+
+button, fieldset {
   all: unset;
+}
+
+/* Controles de formulario nao herdam fonte da UA stylesheet. */
+select, input, textarea {
+  font: inherit;
 }
 
 .container-popup {
@@ -69,6 +118,14 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 1.4rem 1.6rem;
+
+  && h1 {
+    color: var(--color-text);
+
+    font-size: 1.5rem;
+    text-transform: capitalize;
+    font-weight: 600;
+  }
 }
 
 .logo-container {
@@ -95,14 +152,6 @@ nav {
   font-weight: bold;
 }
 
-.logo-container p {
-  color: var(--color-text);
-
-  font-size: 1.5rem;
-  text-transform: capitalize;
-  font-weight: 600;
-}
-
 .container-button-settings {
   display: flex;
   align-items: center;
@@ -113,7 +162,7 @@ nav {
   width: 1.8rem;
 }
 
-main {
+main, .content-settings {
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
@@ -170,4 +219,21 @@ main .p-lang-detected {
   border-radius: 100%;
 
   background-color: var(--color-text-label);
+}
+
+.content-settings {
+  gap: 1.8rem;
+
+  && label {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    color: var(--color-text-label);
+  }
+}
+
+.select-lang-translate-container {
+  display: flex;
+  flex-direction: column;
 }
