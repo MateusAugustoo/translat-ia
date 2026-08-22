@@ -233,7 +233,141 @@ main .p-lang-detected {
   }
 }
 
-.select-lang-translate-container {
+fieldset {
   display: flex;
   flex-direction: column;
+  gap: 1.8rem;
+}
+
+fieldset > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.select-wrapper {
+  position: relative;
+  display: block;
+}
+
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  width: 1.6rem;
+  height: 1.6rem;
+
+  background-color: var(--color-text-label);
+  mask: url("./assets/chevron-down.svg") no-repeat center / contain;
+  -webkit-mask: url("./assets/chevron-down.svg") no-repeat center / contain;
+
+  transition: background-color 0.15s ease;
+}
+
+.select-comp {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 3.9rem;
+
+  padding: 0 3.6rem 0 1.2rem;
+
+  border-radius: 0.8rem;
+  border: 0.1rem solid var(--border-color);
+
+  background-color: var(--color-bg-nav);
+  color: var(--color-text-secondary);
+
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 3.7rem;
+
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select-comp:hover {
+  border-color: var(--color-text-label);
+}
+
+.select-comp:focus-visible {
+  outline: none;
+  border-color: var(--color-text-secondary);
+  box-shadow: 0 0 0 0.3rem var(--border-color);
+}
+
+.select-wrapper:has(.select-comp:hover)::after,
+.select-wrapper:has(.select-comp:focus-visible)::after {
+  background-color: var(--color-text-secondary);
+}
+
+.select-comp option {
+  padding: 0.8rem 1.2rem;
+
+  background-color: var(--color-bg-nav);
+  color: var(--color-text-secondary);
+
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.select-comp option:checked {
+  background-color: var(--color-card-selected);
+  color: var(--color-text-selected);
+}
+
+.tom-options {
+  position: relative;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.tom-options input[type="radio"] {
+  position: absolute;
+  width: 0.1rem;
+  height: 0.1rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content-settings .tom-options label {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 4.0rem;
+  border-radius: 1.0rem;
+  border: 0.1rem solid var(--border-color);
+
+  background-color: var(--color-bg-nav);
+  color: var(--color-text-secondary);
+
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: none;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.content-settings .tom-options label:hover {
+  border-color: var(--color-text-label);
+}
+
+.content-settings .tom-options input:checked + label {
+  background-color: var(--color-card-selected);
+  color: var(--color-text-selected);
+  border-color: transparent;
+}
+
+.content-settings .tom-options input:focus-visible + label {
+  outline: none;
+  box-shadow: 0 0 0 0.3rem var(--border-color);
 }

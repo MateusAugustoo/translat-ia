@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br" data-theme="dark">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./style.css">
-  <link rel="manifest" href="./manifest.json" />
   <title>Translat.I.A</title>
 </head>
 <body>
@@ -12,7 +11,7 @@
     <nav>
       <div class="logo-container">
         <div class="logo-mod">T</div>
-        <p>translat.I.A</p>
+        <h1>translat.I.A</h1>
       </div>
   
       <div class="container-button-settings">
@@ -25,25 +24,61 @@
         </button>
       </div>
     </nav>
+    <section class="container-translate">
+      <main>
+        <!--TODO: [Português] é por enquanto, aqui vai ser a linguage detectada-->
+        <p class="p-lang-detected">Página detectada em <span>Português</span></p>
+  
+        <div class="container-options-lang">
+          <button type="button" class="b-option-lang">Original</button>
+          <button type="button" class="b-option-lang">Inglês</button>
+        </div>
+  
+        <!--TODO: Lembra de trocar tanto o [Tom] e [API] para a forma dinanica-->
+        <div class="container-tom-api">
+          <p>Tom: Neutro</p>
+          <div class="point"></div>
+          <p>OpenAI</p>
+        </div>
+      </main>
+    </section>
 
-    <main>
-      <!--TODO: [Português] é por enquanto, aqui vai ser a linguage detectada-->
-      <p class="p-lang-detected">Página detectada em <span>Português</span></p>
+    <section class="container-settings">
+      <div class="content-settings">
+        <fieldset>
+          <!--TODO: acho que ficaria interesante o user poder add lang aqui que possa ser traduzido-->
+          <span class="select-lang-translate-container">
+            <label for="lang-translate">idiona de tradução</label>
+            <div class="select-wrapper">
+              <select name="lang-translate" id="lang-translate" class="select-comp">
+                <option value="en">Inglês</option>
+                <option value="es">Espanhol</option>
+                <option value="fr">Francês</option>
+                <option value="de">Alemão</option>
+                <option value="ja">Japonês</option>
+              </select>
+            </div>
+          </span>
 
-      <div class="container-options-lang">
-        <button type="button" class="b-option-lang">Original</button>
-        <button type="button" class="b-option-lang">Inglês</button>
+          <span class="ton-translate-container">
+            <label id="tom-label">tom da tradução</label>
+
+            <div class="tom-options" role="radiogroup" aria-labelledby="tom-label">
+              <input type="radio" name="tom" id="tom-formal" value="formal">
+              <label for="tom-formal">Formal</label>
+
+              <input type="radio" name="tom" id="tom-neutro" value="neutro" checked>
+              <label for="tom-neutro">Neutro</label>
+
+              <input type="radio" name="tom" id="tom-descontraido" value="descontraido">
+              <label for="tom-descontraido">Descontraído</label>
+            </div>
+          </span>
+        </fieldset>
       </div>
-
-      <!--TODO: Lembra de trocar tanto o [Tom] e [API] para a forma dinanica-->
-      <div class="container-tom-api">
-        <p>Tom: Neutro</p>
-        <div class="point"></div>
-        <p>OpenAI</p>
-      </div>
-    </main>
+    </section>
   </div>
-</body>
 
-<script type="module" src="./script.js" />
+  <script type="module" src="./popup.js"></script>
+</body>
 </html>
