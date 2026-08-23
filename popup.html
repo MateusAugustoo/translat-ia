@@ -34,7 +34,10 @@
           <label for="modo-original" class="b-option-lang">Original</label>
 
             <input type="radio" name="modo-exibicao" id="modo-traduzido" value="traduzido">
-          <label for="modo-traduzido" class="b-option-lang" id="label-modo-traduzido">Inglês</label>
+          <label for="modo-traduzido" class="b-option-lang">
+            <span id="label-modo-traduzido">Inglês</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </label>
         </div>
   
         <div class="container-tom-api">
@@ -53,7 +56,7 @@
             <label for="lang-translate">idiona de tradução</label>
             <div class="select-wrapper">
               <select name="lang-translate" id="lang-translate" class="select-comp">
-                <option value="pt-Br">Português</option>
+                <option value="pt-BR">Português</option>
                 <option value="en">Inglês</option>
                 <option value="es">Espanhol</option>
                 <option value="fr">Francês</option>
@@ -85,8 +88,9 @@
               <input type="radio" name="fonte-ia" id="fonte-api" value="api" checked>
               <label for="fonte-api">Chave de API</label>
 
-              <input type="radio" name="fonte-ia" id="fonte-ollama" value="ollama">
-              <label for="fonte-ollama">Ollama (local)</label>
+              <!--TODO: Ollama em standby: reativar removendo o disabled quando o fluxo local existir-->
+              <input type="radio" name="fonte-ia" id="fonte-ollama" value="ollama" disabled>
+              <label for="fonte-ollama" title="Em breve">Ollama (local)</label>
             </div>
 
             <div class="model-fields">
@@ -99,6 +103,16 @@
                   <option value="deepseek">DeepSeek</option>
                 </select>
               </div>
+
+              <label class="sr-only" for="modelo-ia">modelo</label>
+              <input
+                type="text"
+                name="modelo-ia"
+                id="modelo-ia"
+                class="input-comp"
+                autocomplete="off"
+                spellcheck="false"
+              >
 
               <label class="sr-only" for="chave-api">chave de api</label>
               <input

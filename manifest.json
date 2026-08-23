@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Translat.I.A",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tradução de paginas via modelo de I.A a sua escolha.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -27,6 +27,7 @@
   "optional_host_permissions": [
     "https://api.openai.com/*",
     "https://api.anthropic.com/*",
-    "https://generativelanguage.googleapis.com/*"
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.deepseek.com/*"
   ]
 }

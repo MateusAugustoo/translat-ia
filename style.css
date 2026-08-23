@@ -544,8 +544,11 @@ fieldset > span {
   bottom: 1.6rem;
   transform: translate(-50%, 0.8rem);
 
+  max-width: calc(100% - 3.2rem);
   padding: 0.8rem 1.6rem;
   border-radius: 999rem;
+
+  text-align: center;
 
   background-color: var(--color-card-selected);
   color: var(--color-text-selected);
@@ -566,5 +569,61 @@ fieldset > span {
 @media (prefers-reduced-motion: reduce) {
   .toast {
     transition: none;
+  }
+}
+
+.content-settings .model-options input:disabled + label {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.content-settings .model-options input:disabled + label:hover {
+  border-color: var(--border-color);
+}
+
+.container-options-lang input:disabled + .b-option-lang {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.dots {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dots i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 100%;
+
+  background-color: currentColor;
+  animation: dot-bounce 1s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30% { transform: translateY(-0.5rem); opacity: 1; }
+}
+
+.b-option-lang.is-loading #label-modo-traduzido {
+  display: none;
+}
+
+.b-option-lang.is-loading .dots {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i {
+    animation-duration: 2s;
   }
 }

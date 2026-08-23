@@ -1,5 +1,3 @@
-// Leitura, escrita e defaults das configuracoes do popup.
-
 const STORAGE_KEY = "translatia:settings";
 
 export const DEFAULT_SETTINGS = {
@@ -7,6 +5,7 @@ export const DEFAULT_SETTINGS = {
   tone: "neutro",
   source: "api",
   provider: "openai",
+  model: "",
   apiKey: "",
   ollamaUrl: "",
   ollamaModel: "",
