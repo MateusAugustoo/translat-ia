@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./style.css">
   <title>Translat.I.A</title>
+  <script src="./js/theme.js"></script>
 </head>
 <body>
   <div class="container-popup">
@@ -15,12 +16,12 @@
       </div>
   
       <div class="container-button-settings">
-        <button type="button" id="b-alt-theme">
-          <img src="./assets/sun-medium.svg" alt="icon alter theme" />
+        <button type="button" id="b-alt-theme" aria-label="Ativar tema escuro" aria-pressed="false">
+          <span class="icon icon-theme" aria-hidden="true"></span>
         </button>
   
-        <button type="button" id="b-open-settings">
-          <img src="./assets/sliders-vertical.svg" alt="icon open settings" />
+        <button type="button" id="b-open-settings" aria-label="Abrir configuracoes">
+          <span class="icon icon-settings" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
@@ -143,6 +144,6 @@
     </section>
   </div>
 
-  <script type="module" src="./popup.js"></script>
+  <script type="module" src="./js/popup.js"></script>
 </body>
 </html>

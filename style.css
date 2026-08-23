@@ -158,8 +158,42 @@ nav {
   gap: 1.0rem;
 }
 
-.container-button-settings button img {
+.container-button-settings button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Icones via mask para herdarem a cor do tema (os SVGs tem stroke fixo). */
+.icon {
+  display: block;
+
   width: 1.8rem;
+  height: 1.8rem;
+
+  background-color: var(--color-text-label);
+
+  transition: background-color 0.15s ease;
+}
+
+.container-button-settings button:hover .icon {
+  background-color: var(--color-text);
+}
+
+.icon-settings {
+  mask: url("./assets/sliders-vertical.svg") no-repeat center / contain;
+  -webkit-mask: url("./assets/sliders-vertical.svg") no-repeat center / contain;
+}
+
+/* Mostra o destino da acao: lua no tema claro, sol no escuro. */
+.icon-theme {
+  mask: url("./assets/moon.svg") no-repeat center / contain;
+  -webkit-mask: url("./assets/moon.svg") no-repeat center / contain;
+}
+
+[data-theme="dark"] .icon-theme {
+  mask: url("./assets/sun-medium.svg") no-repeat center / contain;
+  -webkit-mask: url("./assets/sun-medium.svg") no-repeat center / contain;
 }
 
 main, .content-settings {
