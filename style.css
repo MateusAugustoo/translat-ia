@@ -321,13 +321,15 @@ fieldset > span {
   color: var(--color-text-selected);
 }
 
-.tom-options {
+.tom-options,
+.model-options {
   position: relative;
   display: flex;
   gap: 0.8rem;
 }
 
-.tom-options input[type="radio"] {
+.tom-options input[type="radio"],
+.model-options input[type="radio"] {
   position: absolute;
   width: 0.1rem;
   height: 0.1rem;
@@ -335,7 +337,8 @@ fieldset > span {
   pointer-events: none;
 }
 
-.content-settings .tom-options label {
+.content-settings .tom-options label,
+.content-settings .model-options label {
   flex: 1;
 
   display: flex;
@@ -347,7 +350,7 @@ fieldset > span {
   border: 0.1rem solid var(--border-color);
 
   background-color: var(--color-bg-nav);
-  color: var(--color-text-secondary);
+  color: var(--color-text-label);
 
   font-size: 1.4rem;
   font-weight: 600;
@@ -357,17 +360,124 @@ fieldset > span {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.content-settings .tom-options label:hover {
+.content-settings .tom-options label:hover,
+.content-settings .model-options label:hover {
   border-color: var(--color-text-label);
 }
 
-.content-settings .tom-options input:checked + label {
+.content-settings .tom-options input:checked + label,
+.content-settings .model-options input:checked + label {
   background-color: var(--color-card-selected);
   color: var(--color-text-selected);
   border-color: transparent;
 }
 
-.content-settings .tom-options input:focus-visible + label {
+.content-settings .tom-options input:focus-visible + label,
+.content-settings .model-options input:focus-visible + label {
+  outline: none;
+  box-shadow: 0 0 0 0.3rem var(--border-color);
+}
+
+.sr-only {
+  position: absolute;
+  width: 0.1rem;
+  height: 0.1rem;
+  padding: 0;
+  margin: -0.1rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.model-fields,
+.ollama-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Alterna os campos conforme a fonte de IA escolhida. */
+.container-select-model:has(#fonte-api:checked) .ollama-fields,
+.container-select-model:has(#fonte-ollama:checked) .model-fields {
+  display: none;
+}
+
+.input-comp {
+  width: 100%;
+  height: 3.9rem;
+
+  padding: 0 1.2rem;
+
+  border-radius: 0.8rem;
+  border: 0.1rem solid var(--border-color);
+
+  background-color: var(--color-bg-nav);
+  color: var(--color-text-secondary);
+
+  font-size: 1.4rem;
+  font-weight: 400;
+
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-comp::placeholder {
+  color: var(--color-text-label);
+}
+
+.input-comp:hover {
+  border-color: var(--color-text-label);
+}
+
+.input-comp:focus-visible {
+  outline: none;
+  border-color: var(--color-text-secondary);
+  box-shadow: 0 0 0 0.3rem var(--border-color);
+}
+
+.container-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.b-action {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 4.4rem;
+  border-radius: 1.0rem;
+  border: 0.1rem solid transparent;
+
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.b-cancel {
+  border-color: var(--border-color);
+  background-color: var(--color-bg-nav);
+  color: var(--color-text-secondary);
+}
+
+.b-cancel:hover {
+  border-color: var(--color-text-label);
+}
+
+.b-save {
+  background-color: var(--color-card-selected);
+  color: var(--color-text-selected);
+}
+
+.b-save:hover {
+  opacity: 0.9;
+}
+
+.b-action:focus-visible {
   outline: none;
   box-shadow: 0 0 0 0.3rem var(--border-color);
 }

@@ -74,7 +74,71 @@
               <label for="tom-descontraido">Descontraído</label>
             </div>
           </span>
+
+          <span class="container-select-model">
+            <label id="model-label">modelo de ia</label>
+
+            <div class="model-options" role="radiogroup" aria-labelledby="model-label">
+              <input type="radio" name="fonte-ia" id="fonte-api" value="api" checked>
+              <label for="fonte-api">Chave de API</label>
+
+              <input type="radio" name="fonte-ia" id="fonte-ollama" value="ollama">
+              <label for="fonte-ollama">Ollama (local)</label>
+            </div>
+
+            <div class="model-fields">
+              <div class="select-wrapper">
+                <label class="sr-only" for="provedor-ia">provedor de ia</label>
+                <select name="provedor-ia" id="provedor-ia" class="select-comp">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="google">Google Gemini</option>
+                  <option value="deepseek">DeepSeek</option>
+                </select>
+              </div>
+
+              <label class="sr-only" for="chave-api">chave de api</label>
+              <input
+                type="password"
+                name="chave-api"
+                id="chave-api"
+                class="input-comp"
+                placeholder="Cole sua chave de API"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+
+            <div class="ollama-fields">
+              <label class="sr-only" for="ollama-url">endereco do ollama</label>
+              <input
+                type="url"
+                name="ollama-url"
+                id="ollama-url"
+                class="input-comp"
+                placeholder="http://localhost:11434"
+                autocomplete="off"
+                spellcheck="false"
+              >
+
+              <label class="sr-only" for="ollama-model">nome do modelo</label>
+              <input
+                type="text"
+                name="ollama-model"
+                id="ollama-model"
+                class="input-comp"
+                placeholder="Nome do modelo (ex: llama3)"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+          </span>
         </fieldset>
+
+        <div class="container-actions">
+          <button type="button" class="b-action b-cancel" id="b-cancel-settings">Cancelar</button>
+          <button type="button" class="b-action b-save" id="b-save-settings">Salvar</button>
+        </div>
       </div>
     </section>
   </div>
