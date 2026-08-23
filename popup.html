@@ -30,9 +30,13 @@
         <!--TODO: [Português] é por enquanto, aqui vai ser a linguage detectada-->
         <p class="p-lang-detected">Página detectada em <span>Português</span></p>
   
-        <div class="container-options-lang">
-          <button type="button" class="b-option-lang">Original</button>
-          <button type="button" class="b-option-lang">Inglês</button>
+        <div class="container-options-lang" role="radiogroup" aria-label="Modo de exibicao da pagina">
+          <input type="radio" name="modo-exibicao" id="modo-original" value="original" checked>
+          <label for="modo-original" class="b-option-lang">Original</label>
+
+          <!--TODO: [Inglês] vem do idioma escolhido nas configuracoes-->
+          <input type="radio" name="modo-exibicao" id="modo-traduzido" value="traduzido">
+          <label for="modo-traduzido" class="b-option-lang">Inglês</label>
         </div>
   
         <!--TODO: Lembra de trocar tanto o [Tom] e [API] para a forma dinanica-->

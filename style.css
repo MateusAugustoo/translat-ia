@@ -78,11 +78,6 @@ body, h1, h2, h3, h4, p {
   margin: 0;
 }
 
-/*Temporario Para o designer*/
-body {
-  background-color: #c3c3c3;
-}
-
 .container-translate {
   display: none;
 }
@@ -91,7 +86,6 @@ button, fieldset {
   all: unset;
 }
 
-/* Controles de formulario nao herdam fonte da UA stylesheet. */
 select, input, textarea {
   font: inherit;
 }
@@ -164,7 +158,6 @@ nav {
   cursor: pointer;
 }
 
-/* Icones via mask para herdarem a cor do tema (os SVGs tem stroke fixo). */
 .icon {
   display: block;
 
@@ -185,7 +178,6 @@ nav {
   -webkit-mask: url("./assets/sliders-vertical.svg") no-repeat center / contain;
 }
 
-/* Mostra o destino da acao: lua no tema claro, sol no escuro. */
 .icon-theme {
   mask: url("./assets/moon.svg") no-repeat center / contain;
   -webkit-mask: url("./assets/moon.svg") no-repeat center / contain;
@@ -214,9 +206,19 @@ main .p-lang-detected {
 }
 
 .container-options-lang {
+  position: relative;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.container-options-lang input[type="radio"] {
+  position: absolute;
+  width: 0.1rem;
+  height: 0.1rem;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .b-option-lang {
@@ -229,12 +231,29 @@ main .p-lang-detected {
   border-radius: 1.0rem;
   border: 0.1rem solid var(--border-color);
 
-  font-weight: 600;
   font-size: 1.4rem;
+  font-weight: 600;
 
   color: var(--color-text-secondary);
-  font-weight: 700;
   background-color: var(--color-bg-nav);
+
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.b-option-lang:hover {
+  border-color: var(--color-text-label);
+}
+
+.container-options-lang input:checked + .b-option-lang {
+  background-color: var(--color-card-selected);
+  color: var(--color-text-selected);
+  border-color: transparent;
+}
+
+.container-options-lang input:focus-visible + .b-option-lang {
+  outline: none;
+  box-shadow: 0 0 0 0.3rem var(--border-color);
 }
 
 .container-tom-api {
@@ -431,7 +450,6 @@ fieldset > span {
   gap: 0.8rem;
 }
 
-/* Alterna os campos conforme a fonte de IA escolhida. */
 .container-select-model:has(#fonte-api:checked) .ollama-fields,
 .container-select-model:has(#fonte-ollama:checked) .model-fields {
   display: none;
