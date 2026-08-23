@@ -27,8 +27,7 @@
     </nav>
     <section class="container-translate">
       <main>
-        <!--TODO: [Português] fixo ate existir o content script que detecta o idioma da pagina-->
-        <p class="p-lang-detected">Página detectada em <span>Português</span></p>
+        <p class="p-lang-detected">Página detectada em <span id="lang-detected">…</span></p>
   
         <div class="container-options-lang" role="radiogroup" aria-label="Modo de exibicao da pagina">
           <input type="radio" name="modo-exibicao" id="modo-original" value="original" checked>
@@ -54,6 +53,7 @@
             <label for="lang-translate">idiona de tradução</label>
             <div class="select-wrapper">
               <select name="lang-translate" id="lang-translate" class="select-comp">
+                <option value="pt-Br">Português</option>
                 <option value="en">Inglês</option>
                 <option value="es">Espanhol</option>
                 <option value="fr">Francês</option>

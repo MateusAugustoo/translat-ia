@@ -23,7 +23,7 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab", "scripting"],
   "optional_host_permissions": [
     "https://api.openai.com/*",
     "https://api.anthropic.com/*",

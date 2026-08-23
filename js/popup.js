@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
+import { detectPageLanguage } from "./detect-language.js";
 
 const TOAST_DURATION = 2000;
 const THEME_STORAGE_KEY = "translatia:theme";
@@ -88,6 +89,7 @@ const form = {
 const infoTom = document.querySelector("#info-tom");
 const infoModelo = document.querySelector("#info-modelo");
 const labelModoTraduzido = document.querySelector("#label-modo-traduzido");
+const langDetected = document.querySelector("#lang-detected");
 
 let savedSettings = { ...DEFAULT_SETTINGS };
 
@@ -142,9 +144,17 @@ function renderTranslateView() {
       : getSelectLabel(form.provider);
 }
 
+async function renderDetectedLanguage() {
+  const detected = await detectPageLanguage();
+
+  langDetected.textContent = detected?.label ?? "idioma nao identificado";
+  document.querySelector(".p-lang-detected").dataset.detected = detected?.code ?? "";
+}
+
 savedSettings = await loadSettings();
 fillForm(savedSettings);
 renderTranslateView();
+renderDetectedLanguage();
 
 cancelButton.addEventListener("click", () => {
   fillForm(savedSettings);

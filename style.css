@@ -204,6 +204,7 @@ main .p-lang-detected {
 
   && span {
     font-weight: bold;
+    text-transform: capitalize;
     color: var(--color-text);
   }
 }
