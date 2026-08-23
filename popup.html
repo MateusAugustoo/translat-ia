@@ -8,7 +8,7 @@
   <script src="./js/theme.js"></script>
 </head>
 <body>
-  <div class="container-popup">
+  <div class="container-popup" id="popup" data-view="translate">
     <nav>
       <div class="logo-container">
         <div class="logo-mod">T</div>
@@ -20,35 +20,33 @@
           <span class="icon icon-theme" aria-hidden="true"></span>
         </button>
   
-        <button type="button" id="b-open-settings" aria-label="Abrir configuracoes">
+        <button type="button" id="b-open-settings" aria-label="Abrir configuracoes" aria-expanded="false" aria-controls="settings">
           <span class="icon icon-settings" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
     <section class="container-translate">
       <main>
-        <!--TODO: [Português] é por enquanto, aqui vai ser a linguage detectada-->
+        <!--TODO: [Português] fixo ate existir o content script que detecta o idioma da pagina-->
         <p class="p-lang-detected">Página detectada em <span>Português</span></p>
   
         <div class="container-options-lang" role="radiogroup" aria-label="Modo de exibicao da pagina">
           <input type="radio" name="modo-exibicao" id="modo-original" value="original" checked>
           <label for="modo-original" class="b-option-lang">Original</label>
 
-          <!--TODO: [Inglês] vem do idioma escolhido nas configuracoes-->
-          <input type="radio" name="modo-exibicao" id="modo-traduzido" value="traduzido">
-          <label for="modo-traduzido" class="b-option-lang">Inglês</label>
+            <input type="radio" name="modo-exibicao" id="modo-traduzido" value="traduzido">
+          <label for="modo-traduzido" class="b-option-lang" id="label-modo-traduzido">Inglês</label>
         </div>
   
-        <!--TODO: Lembra de trocar tanto o [Tom] e [API] para a forma dinanica-->
         <div class="container-tom-api">
-          <p>Tom: Neutro</p>
+          <p id="info-tom">Tom: Neutro</p>
           <div class="point"></div>
-          <p>OpenAI</p>
+          <p id="info-modelo">OpenAI</p>
         </div>
       </main>
     </section>
 
-    <section class="container-settings">
+    <section class="container-settings" id="settings">
       <div class="content-settings">
         <fieldset>
           <!--TODO: acho que ficaria interesante o user poder add lang aqui que possa ser traduzido-->
@@ -146,6 +144,8 @@
         </div>
       </div>
     </section>
+
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden>Configurações Salvas</p>
   </div>
 
   <script type="module" src="./js/popup.js"></script>
